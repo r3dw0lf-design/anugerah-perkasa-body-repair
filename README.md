@@ -10,7 +10,7 @@ Plain HTML, CSS and one small JS file. No framework, no build step, no dependenc
 - `styles.css`, `app.js`: styles and behaviour
 - `fonts/`: Bricolage Grotesque and Hanken Grotesk (SIL OFL), self-hosted
 - `icons/`: WhatsApp, Instagram and Google Maps glyphs from simple-icons
-- `_headers`: Cloudflare security headers (strict CSP)
+- `worker.js`: serves the static files and adds security headers (strict CSP)
 - `robots.txt`, `sitemap.xml`, `favicon.svg`
 
 ## Facts used
@@ -19,7 +19,7 @@ Phone, hours, rating (4.6 from 215 reviews) and area come from the shop's Google
 
 ## Photos
 
-All photos are stand-ins hotlinked from Pexels and are not the shop's own work. Replace them with the shop's real photos: add files to `img/`, then swap the `src` and `srcset` URLs in `index.html` and update the `img-src` rule in `_headers`.
+All photos are stand-ins hotlinked from Pexels and are not the shop's own work. Replace them with the shop's real photos: add files to `img/`, then swap the `src` and `srcset` URLs in `index.html` and update the `img-src` rule in `worker.js`.
 
 ## Deploy
 

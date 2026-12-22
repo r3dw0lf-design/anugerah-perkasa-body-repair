@@ -1,0 +1,19 @@
+// Serves the static files and adds security headers to every response.
+const HEADERS = {
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self'; img-src 'self' https://images.pexels.com data:; font-src 'self'; frame-src https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+  "Strict-Transport-Security": "max-age=31536000"
+};
+
+export default {
+  async fetch(request, env) {
+    const res = await env.ASSETS.fetch(request);
+    const h = new Headers(res.headers);
+    for (const [k, v] of Object.entries(HEADERS)) h.set(k, v);
+    const p = new URL(request.url).pathname;
+    if (p.startsWith("/fonts/") || p.startsWith("/icons/")) h.set("Cache-Control", "public, max-age=31536000, immutable");
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+  }
+};
