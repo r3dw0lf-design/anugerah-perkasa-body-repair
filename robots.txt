@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anugerah-perkasa-body-repair.r3dwolf.workers.dev/sitemap.xml
