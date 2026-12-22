@@ -58,7 +58,7 @@
     mapBtn.addEventListener("click", function () {
       var box = document.getElementById("map");
       var f = document.createElement("iframe");
-      f.title = "Peta lokasi Anugerah Perkasa Body Repair";
+      f.title = document.documentElement.lang === "en" ? "Map of the Anugerah Perkasa Body Repair location" : "Peta lokasi Anugerah Perkasa Body Repair";
       f.loading = "lazy";
       f.referrerPolicy = "no-referrer-when-downgrade";
       f.src = "https://www.google.com/maps?q=Anugerah+Perkasa+Body+Repair+Jatiasih+Bekasi&hl=id&output=embed";
