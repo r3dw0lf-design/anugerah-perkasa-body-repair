@@ -123,6 +123,45 @@
     "Halaman tidak ditemukan | Anugerah Perkasa Body Repair": "Page not found | Anugerah Perkasa Body Repair",
     "Halaman ini tidak ada": "This page does not exist",
     "Alamat yang Anda buka tidak ditemukan. Mungkin salah ketik, atau halamannya sudah dipindahkan.": "The address you opened was not found. It may be a typo, or the page may have moved.",
+    "Foto di situs ini hanya ilustrasi. Hasil pengerjaan bengkel yang sebenarnya ada di Instagram.": "Photos on this site are only illustrations. The shop’s actual work is on Instagram.",
+    "Pekerjaan apa saja yang bisa dikerjakan?": "What kinds of work do you do?",
+    "Perbaikan body (penyok, lecet, ringsek), cat ulang, dan cat oven. Kirim foto kerusakan dulu supaya kami bisa memberi gambaran.": "Body repair (dents, scratches, crushed panels), repainting, and oven painting. Send photos of the damage first so we can give you an idea.",
+    "Bagaimana kalau saya ingin menelepon?": "What if I would rather call?",
+    "Boleh. Hubungi 0878-7734-4450 pada Senin sampai Sabtu pukul 09.00–18.00.": "Of course. Call 0878-7734-4450 Monday to Saturday, 09:00–18:00.",
+    "Apakah ada daftar harga di situs ini?": "Is there a price list on this site?",
+    "Belum. Harga tergantung kerusakannya, jadi disampaikan saat konsultasi setelah kami melihat foto.": "Not yet. Prices depend on the damage, so they are given during consultation after we see your photos.",
+    "Siapkan pesan WhatsApp Anda": "Prepare your WhatsApp message",
+    "Pilih jenis kerusakan dan bagian mobil. Pesannya kami susunkan, Anda tinggal melampirkan foto.": "Choose the type of damage and the part of the car. We write the message, you just attach photos.",
+    "Tiga foto yang membantu": "Three photos that help",
+    "Dari dekat.": "Close up.",
+    "Bagian yang rusak, fokus dan tidak buram.": "The damaged area, in focus and not blurry.",
+    "Seluruh panel.": "The whole panel.",
+    "Satu foto dari jarak lebih jauh agar posisinya terlihat.": "One photo from farther away so its position is clear.",
+    "Dari samping.": "From the side.",
+    "Dengan cahaya cukup agar kedalaman penyok terlihat.": "With enough light so the depth of a dent shows.",
+    "Jenis kerusakan": "Type of damage",
+    "Bagian mobil": "Part of the car",
+    "Merek dan tipe mobil": "Car make and model",
+    "(opsional)": "(optional)",
+    "Contoh: Avanza 2018": "Example: Avanza 2018",
+    "Pratinjau pesan": "Message preview",
+    "Buka WhatsApp": "Open WhatsApp",
+    "Salin pesan": "Copy message",
+    "Salin alamat": "Copy address",
+    "Penyok": "Dent",
+    "Lecet": "Scratch",
+    "Cat kusam": "Faded paint",
+    "Cat mengelupas": "Peeling paint",
+    "Ringsek": "Crushed",
+    "Bumper depan": "Front bumper",
+    "Bumper belakang": "Rear bumper",
+    "Pintu": "Door",
+    "Kap mesin": "Hood",
+    "Fender": "Fender",
+    "Atap": "Roof",
+    "Bagasi": "Trunk",
+    "Seluruh body": "Whole body",
+    "Jam buka dikonfirmasi lewat panggilan telepon ke Google. Pada hari libur, hubungi bengkel dulu.": "Opening hours were confirmed to Google by phone call. On public holidays, contact the shop first.",
     "Kembali ke beranda": "Back to home"
   };
 
@@ -138,7 +177,7 @@
   var clean = function (s) { return s.trim().replace(/\s+/g, " "); };
   var textOrig = new WeakMap();
   var attrOrig = new WeakMap();
-  var ATTRS = ["alt", "aria-label", "title"];
+  var ATTRS = ["alt", "aria-label", "title", "placeholder"];
   var meta = document.querySelector('meta[name="description"]');
   var origTitle = document.title;
   var origDesc = meta ? meta.getAttribute("content") : "";
@@ -171,7 +210,7 @@
   }
 
   function translateAttrs(lang) {
-    document.querySelectorAll("[alt],[aria-label],[title]").forEach(function (el) {
+    document.querySelectorAll("[alt],[aria-label],[title],[placeholder]").forEach(function (el) {
       var saved = attrOrig.get(el) || {};
       ATTRS.forEach(function (a) {
         if (!el.hasAttribute(a)) return;
@@ -187,7 +226,7 @@
   }
 
   function translateLinks(lang) {
-    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+    document.querySelectorAll('a[href^="https://wa.me/"]:not([data-static])').forEach(function (a) {
       if (!attrOrig.has(a)) attrOrig.set(a, { href: a.getAttribute("href") });
       var base = attrOrig.get(a).href;
       var i = base.indexOf("?text=");
@@ -208,6 +247,7 @@
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-l") === lang));
     });
+    document.dispatchEvent(new CustomEvent("langchange"));
     if (save) {
       try { localStorage.setItem("lang", lang); } catch (e) { /* storage blocked: ignore */ }
     }

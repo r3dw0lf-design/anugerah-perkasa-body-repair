@@ -8,6 +8,7 @@ Plain HTML, CSS and one small JS file. No framework, no build step, no dependenc
 
 - `index.html`, `privacy.html`, `404.html`: pages (Indonesian)
 - `styles.css`, `app.js`: styles and behaviour
+- WhatsApp message builder, open/closed status and copy-address are in `app.js`; none of it sends or stores data
 - `i18n.js`: Indonesian/English switcher (English strings keyed by the Indonesian text)
 - `fonts/`: Bricolage Grotesque and Hanken Grotesk (SIL OFL), self-hosted
 - `icons/`: WhatsApp, Instagram and Google Maps glyphs from simple-icons
