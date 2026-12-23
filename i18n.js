@@ -162,6 +162,9 @@
     "Bagasi": "Trunk",
     "Seluruh body": "Whole body",
     "Jam buka dikonfirmasi lewat panggilan telepon ke Google. Pada hari libur, hubungi bengkel dulu.": "Opening hours were confirmed to Google by phone call. On public holidays, contact the shop first.",
+    "Mobil Anda, contoh: Avanza 2018": "Your car, for example: Avanza 2018",
+    "Gratis": "Free",
+    "konsultasi lewat WhatsApp": "consultation on WhatsApp",
     "Kembali ke beranda": "Back to home"
   };
 

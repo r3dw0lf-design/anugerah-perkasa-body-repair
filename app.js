@@ -120,6 +120,21 @@
     render();
   }
 
+  // Hero quick start: car model builds the WhatsApp link (nothing is sent or stored)
+  var hc = document.getElementById("hero-car"), hs = document.getElementById("hero-send");
+  if (hc && hs) {
+    var heroRender = function () {
+      var l = lang(), car = hc.value.replace(/\s+/g, " ").trim().slice(0, 40);
+      var s = l === "en" ? "Hello Anugerah Perkasa, I would like a consultation for my car repair." : "Halo Anugerah Perkasa, saya ingin konsultasi perbaikan mobil.";
+      if (car) s += (l === "en" ? " Car: " : " Mobil: ") + car + ".";
+      s += l === "en" ? " I will attach photos of the damage." : " Foto kerusakannya saya lampirkan.";
+      hs.setAttribute("href", "https://wa.me/6287877344450?text=" + encodeURIComponent(s));
+    };
+    hc.addEventListener("input", heroRender);
+    document.addEventListener("langchange", heroRender);
+    heroRender();
+  }
+
   // Open or closed now, from the Google Maps hours (Mon-Sat 09:00-18:00, Asia/Jakarta)
   var stEl = document.getElementById("open-status");
   if (stEl) {
