@@ -4,6 +4,23 @@
   // English strings keyed by the exact Indonesian text on the page.
   // Customer review quotes are left in their original Indonesian on purpose.
   var EN = {
+    "Ini masih draf": "This is still a draft",
+    "Situs ini belum lengkap. Untuk menyelesaikannya, kami perlu hal-hal berikut dari Anda:": "This website is not finished yet. To complete it, we need the following from you:",
+    "Mari kita diskusikan dulu sebelum dibuat final.": "Let’s discuss it together before it is made final.",
+    "Foto asli bengkel": "Real photos of the shop",
+    "Kisaran harga": "Price ranges",
+    "Ketentuan garansi:": "Warranty terms:",
+    "Detail layanan:": "Service details:",
+    "Konfirmasi data:": "Confirm the facts:",
+    "Persetujuan teks:": "Approve the wording:",
+    "Logo dan nama domain": "Logo and domain name",
+    "dan hasil pengerjaan (sebelum dan sesudah), pengganti foto ilustrasi.": "and finished work (before and after), to replace the stand-in photos.",
+    "untuk perbaikan body, cat ulang, dan cat oven, jika ingin ditampilkan.": "for body repair, repaint and oven paint, if you want them shown.",
+    "berapa lama dan apa yang ditanggung.": "how long and what is covered.",
+    "jenis pekerjaan dan perkiraan lama pengerjaan.": "types of work and typical turnaround.",
+    "alamat lengkap, nomor WhatsApp, jam buka, dan hari libur.": "full address, WhatsApp number, opening hours and holidays.",
+    "janji layanan dan kutipan ulasan yang ditampilkan.": "the promises and review quotes shown.",
+    ", jika ada.": ", if you have them.",
     "Lewati ke isi": "Skip to content",
     "Anugerah Perkasa Body Repair, ke atas": "Anugerah Perkasa Body Repair, back to top",
     "Utama": "Main",
