@@ -14,6 +14,9 @@ export default {
     for (const [k, v] of Object.entries(HEADERS)) h.set(k, v);
     const p = new URL(request.url).pathname;
     if (res.status < 400 && (p.startsWith("/fonts/") || p.startsWith("/icons/"))) h.set("Cache-Control", "public, max-age=31536000, immutable");
+    // Caching: pages 5 min, styles and scripts 1 hour. A visitor may see the old copy once more while it refreshes.
+    else if (res.status < 400 && ["/", "/privacy"].includes(p)) h.set("Cache-Control", "public, max-age=300, stale-while-revalidate=86400");
+    else if (res.status < 400 && /\.(css|js)$/.test(p)) h.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
   }
 };
