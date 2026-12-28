@@ -2,7 +2,7 @@
 
 Website for Anugerah Perkasa Body Repair, an auto body and paint shop on Jalan Raya Jatiasih, Bekasi, Indonesia.
 
-Plain HTML, CSS and one small JS file. No framework, no build step, no dependencies, no cookies, no analytics.
+Plain HTML, CSS and one small JS file. No framework, no build step, no dependencies, no cookies. Cloudflare Web Analytics (cookieless) counts visits.
 
 ## Files
 
