@@ -276,3 +276,10 @@ label.f small{font:400 .9rem var(--body);color:var(--muted)}
 /* draft notice */
 .draft{max-width:760px}
 .draft>p:last-child{margin-top:24px}
+
+/* Fitts + tap feedback: 44px targets, visible press */
+.brand{min-width:44px}
+.link{position:relative}
+.link::after{content:"";position:absolute;inset:-11px 0}
+a:active,summary:active,.menu-btn:active,.dock a:active{opacity:.6}
+li:has(>.link){padding-block:7px}
